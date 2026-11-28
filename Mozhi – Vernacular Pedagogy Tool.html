@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mozhi – AI vernacular teaching assistant for primary schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fa;--surface:#fff;--ink:#13233a;--muted:#55657a;--line:#d8e2ea;--teal:#0b7a75;--teal-d:#07524f;--sun:#f4b400;--sun-bg:#fff4cc;--on-teal:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a28;--surface:#16273a;--ink:#e9f0f6;--muted:#9fb1c3;--line:#26394f;--teal:#38c2bb;--teal-d:#7fe0da;--sun:#f4b400;--sun-bg:#3a3010;--on-teal:#06211f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a28;--surface:#16273a;--ink:#e9f0f6;--muted:#9fb1c3;--line:#26394f;--teal:#38c2bb;--teal-d:#7fe0da;--sun:#f4b400;--sun-bg:#3a3010;--on-teal:#06211f;color-scheme:dark}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Noto Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font:800 26px "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px 9px 9px 2px;background:var(--teal);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.links{display:flex;gap:24px;align-items:center;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 16px "Noto Sans",sans-serif;padding:12px 22px;border-radius:10px;background:var(--teal);color:var(--on-teal);text-decoration:none}
+.btn:hover{background:var(--teal-d);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.ghost:hover{background:var(--surface);color:var(--ink)}
+.hero{padding:64px 0 72px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,62px);font-weight:800}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:30em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.langs-note{margin-top:28px;font-size:14px;color:var(--muted)}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px -24px rgba(19,35,58,.35)}
+.demo h2{font-size:15px;font-family:"Noto Sans";letter-spacing:0;font-weight:600;color:var(--muted);margin-bottom:12px}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.tab{font:500 14px "Noto Sans",sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"],.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.teacher{margin:18px 0 4px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:15px;color:var(--muted)}
+.teacher b{color:var(--ink);font-weight:600}
+.out{margin-top:16px;min-height:150px;padding:20px;border-radius:14px;background:var(--sun-bg);border-left:6px solid var(--sun)}
+.out p{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.5;font-weight:600}
+.tools{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.tools .btn{padding:9px 16px;font-size:14px}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#msg{min-height:20px;font-size:13px;color:var(--muted);margin-top:8px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2.t{font-size:clamp(30px,4vw,44px);max-width:16em}
+section p.sub{color:var(--muted);max-width:36em;margin:14px 0 40px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.step{padding:26px 22px;border-right:1px solid var(--line);counter-increment:s}
+.step:last-child{border-right:0}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--on-teal);font:700 16px "Bricolage Grotesque";margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:8px}.step p{margin:0;font-size:15px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;grid-column:span 2}
+.f.big{grid-column:span 3;border-top:5px solid var(--teal)}
+.f.big.s{border-top-color:var(--sun)}
+.f h3{font-size:21px;margin-bottom:8px}.f p{margin:0;color:var(--muted);font-size:15.5px}
+.dash{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h3{font-size:18px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:92px 1fr 44px;gap:12px;align-items:center;margin:12px 0;font-size:14px}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar div span{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar b{text-align:right;font-weight:600}
+.panel small{color:var(--muted)}
+.facts{display:grid;gap:18px}
+.facts div{border-left:4px solid var(--sun);padding-left:16px}
+.facts h3{font-size:19px;margin-bottom:4px}.facts p{margin:0;color:var(--muted);font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.hero,.dash{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}.f,.f.big{grid-column:span 6}.links a:not(.btn){display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><i></i>Mozhi</a>
+<nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#teachers">For teachers</a><a class="btn" href="#demo">Try the demo</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Every child learns best in the language they speak at home.</h1>
+<p class="lead">Mozhi is an AI teaching assistant for primary classrooms. It rewrites lessons at the right reading level, translates them into the mother tongue in real time, and reads them aloud.</p>
+<div class="cta"><a class="btn" href="#demo">Translate a lesson</a><a class="btn ghost" href="#how">See how it works</a></div>
+<p class="langs-note">Demo languages: Tamil, Hindi, Telugu, Kannada and Malayalam.</p>
+</div>
+
+<div class="demo" id="demo">
+<h2 id="lh">Choose a classroom sentence</h2>
+<div class="chips" id="lessons" role="group" aria-labelledby="lh"></div>
+<div class="teacher"><b id="subj"></b><br><span id="en"></span></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Mother tongue"></div>
+<div class="out" role="tabpanel" aria-live="polite"><p id="tr"></p></div>
+<div class="tools">
+<button class="btn" id="say" type="button">Listen</button>
+<label><input type="checkbox" id="slow"> Read slowly</label>
+<button class="btn ghost" id="copy" type="button">Copy text</button>
+</div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+
+<section id="how"><div class="wrap">
+<h2 class="t">From the teacher’s page to the child’s ear in four steps</h2>
+<p class="sub">Teachers keep writing lessons the way they already do. Mozhi handles the language work.</p>
+<div class="steps">
+<div class="step"><h3>Write or upload</h3><p>Paste a textbook paragraph or type a lesson note in English or the state language.</p></div>
+<div class="step"><h3>Simplify</h3><p>The text is rewritten to the chosen grade, with short sentences and familiar words.</p></div>
+<div class="step"><h3>Translate</h3><p>Each sentence is translated into the child’s mother tongue, using local words for everyday objects.</p></div>
+<div class="step"><h3>Read and listen</h3><p>Children read on screen or tap to hear the lesson. The teacher sees who needs help.</p></div>
+</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2 class="t">Built for real classrooms, not demo rooms</h2>
+<p class="sub">Most primary schools have patchy internet and shared devices. The tool is designed around that.</p>
+<div class="feat">
+<div class="f big"><h3>Mother tongue first, then the bridge</h3><p>Concepts are taught in the home language. English or the state language is introduced alongside, so children build vocabulary without losing the idea.</p></div>
+<div class="f big s"><h3>Works with weak connectivity</h3><p>Lessons are prepared once and saved on the device, so a class can keep going when the network drops.</p></div>
+<div class="f"><h3>Read-aloud</h3><p>Every sentence can be spoken, which helps children who are still learning to read.</p></div>
+<div class="f"><h3>Mixed-language speech</h3><p>Handles the Tamil-English or Hindi-English mix children use in class.</p></div>
+<div class="f"><h3>Parent summary</h3><p>A short note in the home language tells families what was taught today.</p></div>
+</div>
+</div></section>
+
+<section id="teachers"><div class="wrap dash">
+<div class="panel">
+<h3>Class 3 · Lesson understanding by home language</h3>
+<div class="bar"><span>Tamil</span><div><span style="width:82%"></span></div><b>82%</b></div>
+<div class="bar"><span>Telugu</span><div><span style="width:74%"></span></div><b>74%</b></div>
+<div class="bar"><span>Hindi</span><div><span style="width:69%"></span></div><b>69%</b></div>
+<div class="bar"><span>Kannada</span><div><span style="width:77%"></span></div><b>77%</b></div>
+<div class="bar"><span>Malayalam</span><div><span style="width:71%"></span></div><b>71%</b></div>
+<small>Sample data for illustration.</small>
+</div>
+<div>
+<h2 class="t">Teachers see where each child needs help</h2>
+<div class="facts" style="margin-top:28px">
+<div><h3>Quick checks</h3><p>Two-question quizzes in the child’s own language after every lesson.</p></div>
+<div><h3>Language groups</h3><p>Group children by home language and send the right version of the lesson to each group.</p></div>
+<div><h3>Teacher in control</h3><p>Every translation can be edited before it reaches students.</p></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Mozhi · AI vernacular pedagogy and real-time translation for mother tongue-based primary education</span><span>Front-end prototype with sample lessons</span></div></footer>
+
+<script>
+var L=[["ta","தமிழ்","ta-IN"],["hi","हिन्दी","hi-IN"],["te","తెలుగు","te-IN"],["kn","ಕನ್ನಡ","kn-IN"],["ml","മലയാളം","ml-IN"]];
+var D=[
+{k:"Maths",en:"Count the apples on the table.",ta:"மேசையில் உள்ள ஆப்பிள்களை எண்ணுங்கள்.",hi:"मेज़ पर रखे सेबों को गिनो।",te:"బల్ల మీద ఉన్న ఆపిల్ పండ్లను లెక్కించండి.",kn:"ಮೇಜಿನ ಮೇಲಿರುವ ಸೇಬುಗಳನ್ನು ಎಣಿಸಿ.",ml:"മേശപ്പുറത്തുള്ള ആപ്പിളുകൾ എണ്ണുക."},
+{k:"Science",en:"Plants need water and sunlight to grow.",ta:"செடிகள் வளர தண்ணீரும் சூரிய ஒளியும் தேவை.",hi:"पौधों को बढ़ने के लिए पानी और धूप चाहिए।",te:"మొక్కలు పెరగడానికి నీరు మరియు సూర్యరశ్మి కావాలి.",kn:"ಗಿಡಗಳು ಬೆಳೆಯಲು ನೀರು ಮತ್ತು ಸೂರ್ಯನ ಬೆಳಕು ಬೇಕು.",ml:"ചെടികൾ വളരാൻ വെള്ളവും സൂര്യപ്രകാശവും വേണം."},
+{k:"Environment",en:"Always keep our classroom clean.",ta:"நம் வகுப்பறையை எப்போதும் சுத்தமாக வைத்திருங்கள்.",hi:"हमारी कक्षा को हमेशा साफ़ रखो।",te:"మన తరగతి గదిని ఎప్పుడూ శుభ్రంగా ఉంచండి.",kn:"ನಮ್ಮ ತರಗತಿಯನ್ನು ಯಾವಾಗಲೂ ಸ್ವಚ್ಛವಾಗಿಡಿ.",ml:"നമ്മുടെ ക്ലാസ്മുറി എപ്പോഴും വൃത്തിയായി സൂക്ഷിക്കുക."},
+{k:"Language",en:"Read the story aloud to your friends.",ta:"கதையை உங்கள் நண்பர்களுக்குச் சத்தமாக வாசியுங்கள்.",hi:"कहानी अपने दोस्तों को ज़ोर से पढ़कर सुनाओ।",te:"కథను మీ స్నేహితులకు గట్టిగా చదివి వినిపించండి.",kn:"ಕಥೆಯನ್ನು ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗೆ ಗಟ್ಟಿಯಾಗಿ ಓದಿ ಹೇಳಿ.",ml:"കഥ കൂട്ടുകാർക്ക് ഉറക്കെ വായിച്ചുകേൾപ്പിക്കുക."}
+];
+var li=0,lg=0;
+var $=function(i){return document.getElementById(i)};
+function msg(t){$("msg").textContent=t}
+function render(){
+  var d=D[li],l=L[lg];
+  $("subj").textContent=d.k+" lesson · teacher’s text";
+  $("en").textContent=d.en;
+  var p=$("tr");p.textContent=d[l[0]];p.lang=l[0];
+  [].forEach.call($("lessons").children,function(b,i){b.setAttribute("aria-pressed",i===li)});
+  [].forEach.call($("tabs").children,function(b,i){b.setAttribute("aria-selected",i===lg)});
+  msg("");
+}
+D.forEach(function(d,i){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=d.k;b.onclick=function(){li=i;render()};$("lessons").appendChild(b)});
+L.forEach(function(l,i){var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.lang=l[0];b.textContent=l[1];b.onclick=function(){lg=i;render()};$("tabs").appendChild(b)});
+$("say").onclick=function(){
+  if(!("speechSynthesis" in window)){msg("Read-aloud is not supported in this browser.");return}
+  var u=new SpeechSynthesisUtterance(D[li][L[lg][0]]);u.lang=L[lg][2];u.rate=$("slow").checked?.7:.95;
+  var v=speechSynthesis.getVoices().filter(function(x){return x.lang.replace("_","-").indexOf(L[lg][0])===0});
+  if(!v.length){msg("No "+L[lg][1]+" voice is installed on this device. Try another language or device.")}else{u.voice=v[0];msg("")}
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+$("copy").onclick=function(){
+  var t=D[li][L[lg][0]];
+  try{navigator.clipboard.writeText(t).then(function(){msg("Copied.")},function(){msg("Select the text and copy it manually.")})}catch(e){msg("Select the text and copy it manually.")}
+};
+if("speechSynthesis" in window){speechSynthesis.getVoices()}
+render();
+</script>
+</body>
+</html>
